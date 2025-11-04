@@ -1,23 +1,47 @@
-@extends('layouts.app')
+<x-guest-layout>
+    <!-- Session Status -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-@section('title', 'Patient Login')
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
 
-@section('content')
-<div class="wrap auth-wrap">
-  <div class="auth-card card">
-    <h2>Patient Login</h2>
-    <form method="POST" action="{{ route('portal.login.post') }}">
-      @csrf
-      <label for="identifier">Email or Phone</label>
-      <input id="identifier" name="identifier" type="text" required>
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block w-full mt-1" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
 
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" required>
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
 
-      <button type="submit" class="btn-primary">Sign In</button>
+            <x-text-input id="password" class="block w-full mt-1"
+                            type="password"
+                            name="password"
+                            required autocomplete="current-password" />
+
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
+
+        <!-- Remember Me -->
+        <div class="block mt-4">
+            <label for="remember_me" class="inline-flex items-center">
+                <input id="remember_me" type="checkbox" class="text-indigo-600 border-gray-300 rounded shadow-sm focus:ring-indigo-500" name="remember">
+                <span class="text-sm text-gray-600 ms-2">{{ __('Remember me') }}</span>
+            </label>
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            @if (Route::has('password.request'))
+                <a class="text-sm text-gray-600 underline rounded-md hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
+            @endif
+
+            <x-primary-button class="ms-3">
+                {{ __('Log in') }}
+            </x-primary-button>
+        </div>
     </form>
-
-    <p class="muted">Don't have an account? Contact the hospital reception to register.</p>
-  </div>
-</div>
-@endsection
+</x-guest-layout>
