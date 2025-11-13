@@ -14,8 +14,11 @@
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
-      <!-- Simple illustration placeholder -->
-      <div class="visual-box">Team of Doctors</div>
+      <!-- Team of Doctors image -->
+      <img src="{{ asset('images/portrait-man-doctor-standing-team-600nw-2478537933.webp') }}" 
+           alt="Team of Doctors" 
+           class="hero-image"
+           loading="lazy">
     </div>
   </div>
 </section>

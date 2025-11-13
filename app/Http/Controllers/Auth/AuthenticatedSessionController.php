@@ -14,9 +14,10 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create()
     {
-        return view('auth.login');
+        // Redirect to patient portal login
+        return redirect()->route('portal.login');
     }
 
     /**

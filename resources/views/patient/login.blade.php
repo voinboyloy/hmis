@@ -16,7 +16,21 @@
 </head>
 <body class="antialiased">
     <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-md w-full space-y-8">
+        <div class="max-w-5xl w-full flex flex-col lg:flex-row gap-8 items-center">
+            <!-- Doctor Image Section -->
+            <div class="hidden lg:block lg:w-1/2">
+                <img src="{{ asset('images/portrait-man-doctor-standing-team-600nw-2478537933.webp') }}" 
+                     alt="Team of Doctors" 
+                     class="w-full h-auto rounded-2xl shadow-2xl object-cover"
+                     loading="lazy">
+                <div class="mt-4 text-center">
+                    <p class="text-lg font-semibold text-gray-800">Our Team of Doctors</p>
+                    <p class="text-sm text-gray-600">Committed to your health and wellbeing</p>
+                </div>
+            </div>
+
+            <!-- Login Form Section -->
+            <div class="w-full lg:w-1/2 max-w-md space-y-8">
             <div>
                 <div class="text-center">
                     <h2 class="text-3xl font-extrabold text-gray-900">{{ config('app.name', 'HMIS') }}</h2>
@@ -97,7 +111,7 @@
                     </div>
 
                     <div class="mt-6 text-center">
-                        <a href="{{ route('portal.landing') }}" class="text-indigo-600 hover:text-indigo-500 text-sm font-medium">
+                        <a href="{{ route('home') }}" class="text-indigo-600 hover:text-indigo-500 text-sm font-medium">
                             Back to home
                         </a>
                     </div>
@@ -105,7 +119,7 @@
             </div>
 
             <p class="mt-2 text-center text-sm text-gray-600">
-                For staff login, please visit <a href="/login" class="font-medium text-indigo-600 hover:text-indigo-500">admin portal</a>
+                For staff login, please visit <a href="/admin" class="font-medium text-indigo-600 hover:text-indigo-500">admin portal</a>
             </p>
         </div>
     </div>

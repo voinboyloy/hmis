@@ -17,6 +17,7 @@ use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Table;
 use Filament\Tables;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Route;
 
 class ViewInvoice extends ViewRecord
 {
@@ -30,7 +31,10 @@ class ViewInvoice extends ViewRecord
                 ->label('Print Invoice')
                 ->color('info')
                 ->icon('heroicon-o-printer')
-                ->url(fn (): string => route('filament.admin.resources.invoices.print', ['record' => $this->record->id]))
+                ->url(fn (): string => Route::has('filament.admin.resources.invoices.print')
+                    ? route('filament.admin.resources.invoices.print', ['record' => $this->record->id])
+                    : InvoiceResource::getUrl('view', ['record' => $this->record])
+                )
                 ->openUrlInNewTab(),
         ];
     }

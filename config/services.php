@@ -38,6 +38,8 @@ return [
     'hmis' => [
         'api_url' => env('HMIS_API_URL'),
         'api_token' => env('HMIS_API_TOKEN'),
+        'timeout' => env('HMIS_API_TIMEOUT', 5), // Timeout in seconds
+        'enabled' => env('HMIS_API_ENABLED', false), // Disable by default
     ],
 
 ];
